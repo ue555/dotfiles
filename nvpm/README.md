@@ -7,7 +7,7 @@
 
 - Neovim 0.11 以上
 - Git 2.19 以上
-- Go 1.21 以上
+- Go 1.27 以上
 - `make` と C コンパイラ（Treesitter parser のビルド用）
 
 Node.js/npm がない場合、または WSL から Windows 側の npm を参照している場合は、

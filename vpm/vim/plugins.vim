@@ -12,9 +12,9 @@ let g:airline_theme = 'gruvbox'
 let g:airline_powerline_fonts = 1
 let g:airline#extensions#tabline#enabled = 1
 
-let g:NERDTreeShowHidden = 1
-let g:NERDTreeQuitOnOpen = 1
-nnoremap <silent> <leader>e :NERDTreeToggle<CR>
+nnoremap <silent> <leader>e :VpmTreeToggle<CR>
+nnoremap <silent> <leader>ef :VpmTreeFind<CR>
+nnoremap <silent> <leader>h :ShowFileHistoryPopup<CR>
 
 let g:ctrlp_map = '<leader>ff'
 let g:ctrlp_cmd = 'CtrlP'
@@ -27,6 +27,20 @@ nnoremap <silent> <leader>fb :CtrlPBuffer<CR>
 
 nnoremap <silent> <leader>gs :Git<CR>
 nnoremap <silent> <leader>gb :Git blame<CR>
+
+call git_navigator#Setup({
+      \ 'max_count': 100,
+      \ 'show_remote': v:true,
+      \ 'confirm_navigation': v:true,
+      \ 'allow_dirty': v:false,
+      \ 'allow_delete': v:true,
+      \ 'width': 0.9,
+      \ 'height': 0.85,
+      \ 'list_width': 0.42,
+      \ })
+nnoremap <silent> <leader>gh :GitHistory<CR>
+nnoremap <silent> <leader>gH :GitHistoryFile<CR>
+nnoremap <silent> <leader>gB :GitBranches<CR>
 
 let g:gitgutter_map_keys = 0
 nnoremap <silent> ]c :GitGutterNextHunk<CR>

@@ -9,11 +9,14 @@
     "editorconfig-vim": {
       "commit": "c0227885a06b155d5aa5465e08b9800e8c939f70"
     },
+    "git.vim": {
+      "commit": "8a758731d39ab147fcc0ed8453b293f154f3150d"
+    },
     "gruvbox": {
       "commit": "5d15b2765f59754d7ac263c88a0f6e3e58124951"
     },
-    "nerdtree": {
-      "commit": "690d061b591525890f1471c6675bcb5bdc8cdff9"
+    "history-tree.vim": {
+      "commit": "dac75c4f97429083dd2f757a49ea519dc33de2cb"
     },
     "vim-airline": {
       "commit": "192c2c7e8e58fcc771b1959e633b963984319a7c"
@@ -41,6 +44,9 @@
     },
     "vim-surround": {
       "commit": "3d188ed2113431cf8dac77be61b842acb64433d9"
+    },
+    "vpm-tree.vim": {
+      "commit": "2e95d52e0f051c860bccb0c7a0540778145360bb"
     }
   }
 }
