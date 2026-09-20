@@ -28,8 +28,49 @@ vim.lsp.config("lua_ls", {
   },
 })
 
-mason.setup({})
+local vue = require("config.vue")
+local ts_ls_root_dir = vim.lsp.config.ts_ls.root_dir
 
+vim.lsp.config("vue_ls", {
+  cmd = function(dispatchers, config)
+    local cmd = vue.language_server_cmd(config and config.root_dir)
+    return vim.lsp.rpc.start(cmd, dispatchers)
+  end,
+  before_init = function(params, config)
+    vue.configure_server(params, config.root_dir)
+  end,
+})
+
+vim.lsp.config("ts_ls", {
+  filetypes = {
+    "javascript",
+    "javascriptreact",
+    "javascript.jsx",
+    "typescript",
+    "typescriptreact",
+    "typescript.tsx",
+    "vue",
+  },
+  root_dir = function(bufnr, on_dir)
+    if vue.skip_tsserver(bufnr) then
+      return
+    end
+    ts_ls_root_dir(bufnr, on_dir)
+  end,
+  before_init = function(params, config)
+    vue.attach_typescript_plugin(params, config.root_dir)
+  end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "vue",
+  group = vim.api.nvim_create_augroup("dotfiles-vue", { clear = true }),
+  callback = function(args)
+    vue.check_typescript(args.buf)
+  end,
+})
+
+mason.setup({})
 local servers = {
   "bashls",
   "gopls",
@@ -37,6 +78,7 @@ local servers = {
   "pyright",
   "rust_analyzer",
   "ts_ls",
+  "vue_ls",
 }
 
 mason_lspconfig.setup({
@@ -56,10 +98,21 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("gr", vim.lsp.buf.references, "Find references")
     map("gi", vim.lsp.buf.implementation, "Go to implementation")
     map("K", vim.lsp.buf.hover, "Hover documentation")
+    map("[d", function()
+      vim.diagnostic.jump({ count = -1, float = true })
+    end, "Previous diagnostic")
+    map("]d", function()
+      vim.diagnostic.jump({ count = 1, float = true })
+    end, "Next diagnostic")
     map("<leader>lr", vim.lsp.buf.rename, "Rename symbol")
     map("<leader>la", vim.lsp.buf.code_action, "Code action")
     map("<leader>lf", function()
-      vim.lsp.buf.format({ async = true })
+      local conform_ok, conform = pcall(require, "conform")
+      if conform_ok then
+        conform.format({ bufnr = args.buf, async = true, lsp_format = "fallback" })
+      else
+        vim.lsp.buf.format({ bufnr = args.buf, async = true })
+      end
     end, "Format buffer")
   end,
 })

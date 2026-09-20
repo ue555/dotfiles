@@ -41,7 +41,7 @@ git clone https://github.com/ue555/dotfiles.git "$HOME/dotfiles"
 | Vim | 8.0以上 |
 | Git | 2.19以上 |
 | Go | 1.27以上。`nvpm`、`vpm`、Vimプラグインのビルドに使用 |
-| Node.js / npm | Masonの一部LSPとTree-sitter CLIに使用 |
+| Node.js / npm | Masonの一部LSP、linter、formatterとTree-sitter CLIに使用 |
 | `make`、Cコンパイラ | Tree-sitter parserのビルドに使用 |
 | `tree-sitter` CLI | Tree-sitter parserのビルドに使用 |
 | ripgrep、fd | Telescopeによる検索に使用 |

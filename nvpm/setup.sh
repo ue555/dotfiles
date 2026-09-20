@@ -192,7 +192,7 @@ install_tree_sitter_cli() {
 }
 
 install_language_servers() {
-  mason_packages="bash-language-server gopls lua-language-server pyright rust-analyzer typescript-language-server"
+  mason_packages="bash-language-server eslint_d gofumpt goimports golangci-lint gopls lua-language-server prettier pyright rust-analyzer typescript-language-server vue-language-server"
   nvim_data_dir=$("$INSTALL_DIR/nvim" --headless -u NONE \
     "+lua io.write(vim.fn.stdpath('data'))" +qa)
   mason_root="$nvim_data_dir/mason"
@@ -205,11 +205,11 @@ install_language_servers() {
   done
 
   if [ -z "$missing_packages" ]; then
-    info "Mason language servers are already installed"
+    info "Mason development tools are already installed"
     return
   fi
 
-  info "Installing language servers with Mason:$missing_packages"
+  info "Installing development tools with Mason:$missing_packages"
   NVPM_SETUP=1 "$INSTALL_DIR/nvim" --headless \
     "+MasonInstall$missing_packages" \
     +qa

@@ -6,6 +6,8 @@ DOTFILES_DIR=$(CDPATH= cd "$(dirname "$0")" && pwd)
 VPM_REPOSITORY=${VPM_REPOSITORY:-https://github.com/ue555/vpm.git}
 VPM_SOURCE_DIR=${VPM_SOURCE_DIR:-"${XDG_CACHE_HOME:-$HOME/.cache}/vpm/source"}
 INSTALL_DIR=${INSTALL_DIR:-"$HOME/.local/bin"}
+VIM_LANGUAGE_SERVER_VERSION=${VIM_LANGUAGE_SERVER_VERSION:-2.3.1}
+VIM_LANGUAGE_SERVER_DIR=${VIM_LANGUAGE_SERVER_DIR:-"$HOME/.local/lib/vim-language-server"}
 TIMESTAMP=$(date +%Y%m%d%H%M%S)
 
 export PATH="$INSTALL_DIR:$PATH"
@@ -68,11 +70,40 @@ install_vpm() {
   trap - EXIT HUP INT TERM
 }
 
+install_vim_language_server() {
+  package_json="$VIM_LANGUAGE_SERVER_DIR/node_modules/vim-language-server/package.json"
+  installed_version=
+
+  if [ -f "$package_json" ]; then
+    installed_version=$(node -p \
+      'require(process.argv[1]).version' "$package_json" 2>/dev/null || true)
+  fi
+
+  if [ "$installed_version" != "$VIM_LANGUAGE_SERVER_VERSION" ]; then
+    info "Installing vim-language-server $VIM_LANGUAGE_SERVER_VERSION"
+    npm install --prefix "$VIM_LANGUAGE_SERVER_DIR" \
+      "vim-language-server@$VIM_LANGUAGE_SERVER_VERSION"
+  else
+    info "vim-language-server $installed_version is already installed"
+  fi
+
+  server_bin="$VIM_LANGUAGE_SERVER_DIR/node_modules/.bin/vim-language-server"
+  if [ ! -x "$server_bin" ]; then
+    printf '%s\n' "error: vim-language-server was not installed correctly" >&2
+    exit 1
+  fi
+
+  ln -sfn "$server_bin" "$INSTALL_DIR/vim-language-server"
+}
+
 require_command git
 require_command go
 require_command install
+require_command node
+require_command npm
 
 install_vpm
+install_vim_language_server
 
 link_dotfile "$DOTFILES_DIR/vimrc" "$HOME/.vimrc"
 link_dotfile "$DOTFILES_DIR/config/vpm" "$HOME/.config/vpm"

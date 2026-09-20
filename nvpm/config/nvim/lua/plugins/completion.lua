@@ -14,6 +14,17 @@ cmp.setup({
       luasnip.lsp_expand(args.body)
     end,
   },
+  -- Sources like `buffer` don't set a real LSP kind, so nvim-cmp falls back
+  -- to the generic "Text" label next to every candidate. Hide just that
+  -- fallback label; real kinds (Function, Variable, Snippet, ...) still show.
+  formatting = {
+    format = function(_, vim_item)
+      if vim_item.kind == "Text" then
+        vim_item.kind = ""
+      end
+      return vim_item
+    end,
+  },
   mapping = cmp.mapping.preset.insert({
     ["<C-b>"] = cmp.mapping.scroll_docs(-4),
     ["<C-f>"] = cmp.mapping.scroll_docs(4),
@@ -39,11 +50,29 @@ cmp.setup({
       end
     end, { "i", "s" }),
   }),
+  -- `buffer` is in the same group as the rest, not a lower-priority fallback
+  -- group. cmp's group cascading stops at the first group that returns any
+  -- entries at all (see cmp/view.lua), so as a separate group `buffer` was
+  -- being hidden completely any time nvim_lsp/luasnip/path returned even one
+  -- unrelated item -- e.g. every time inside a `class="..."` attribute.
   sources = cmp.config.sources({
     { name = "nvim_lsp" },
     { name = "luasnip" },
     { name = "path" },
-  }, {
     { name = "buffer" },
   }),
 })
+
+-- Bootstrap Vue component and prop completion, only useful in SFCs.
+if pcall(require, "cmp_bootstrap_vue") then
+  cmp.setup.filetype("vue", {
+    -- Same single-group reasoning as the global config above.
+    sources = cmp.config.sources({
+      { name = "nvim_lsp" },
+      { name = "bootstrap-vue" },
+      { name = "luasnip" },
+      { name = "path" },
+      { name = "buffer" },
+    }),
+  })
+end
