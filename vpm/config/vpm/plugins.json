@@ -9,7 +9,7 @@
     "ue555/history-tree.vim",
     {
       "url": "ue555/vpm-tree.vim",
-      "build": "mkdir -p \"$HOME/.local/bin\" && go build -o \"$HOME/.local/bin/vpm-tree\" ./cmd/vpm-tree"
+      "build": "mkdir -p \"$HOME/.local/bin\" && go build -o \"$HOME/.local/bin/vpm-tree$(go env GOEXE)\" ./cmd/vpm-tree"
     },
     "ctrlpvim/ctrlp.vim",
     "vim-airline/vim-airline",

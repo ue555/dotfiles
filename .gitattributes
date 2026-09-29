@@ -1,0 +1,2 @@
+# Use LF for all text files on every OS (Windows / Linux / Mac)
+* text=auto eol=lf
