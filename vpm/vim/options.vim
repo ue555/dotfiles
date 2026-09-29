@@ -35,5 +35,11 @@ if has('termguicolors')
 endif
 
 if has('clipboard')
-  set clipboard=unnamedplus
+  " unnamedplus is only for X11/Wayland; on Windows/Mac it makes yank and
+  " paste use different registers, so fall back to unnamed there.
+  if has('unnamedplus')
+    set clipboard=unnamedplus
+  else
+    set clipboard=unnamed
+  endif
 endif
