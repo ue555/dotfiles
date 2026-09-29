@@ -34,6 +34,13 @@ if has('termguicolors')
   set termguicolors
 endif
 
+" Windows console only: don't switch screen buffers on external commands,
+" otherwise the old cmd prompt shows through (e.g. gitgutter's system()).
+" Linux/Mac terminals and gVim are unaffected.
+if has('win32') && !has('gui_running') && exists('+restorescreen')
+  set norestorescreen
+endif
+
 if has('clipboard')
   " unnamedplus is only for X11/Wayland; on Windows/Mac it makes yank and
   " paste use different registers, so fall back to unnamed there.
