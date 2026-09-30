@@ -7,7 +7,7 @@ require("config.keymaps")
 require("config.autocmds")
 
 require("plugins.colorscheme")
-require("plugins.neotree")
+require("plugins.nvpm_tree")
 require("plugins.telescope")
 require("plugins.treesitter")
 require("plugins.gitsigns")

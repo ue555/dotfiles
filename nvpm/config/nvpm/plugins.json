@@ -4,10 +4,7 @@
     "nvim-lua/plenary.nvim",
     "nvim-telescope/telescope.nvim",
     "MunifTanjim/nui.nvim",
-    {
-      "url": "nvim-neo-tree/neo-tree.nvim",
-      "branch": "v3.x"
-    },
+    "ue555/nvpm-tree.nvim",
     {
       "url": "nvim-treesitter/nvim-treesitter",
       "build": ":TSUpdate"
