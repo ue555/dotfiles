@@ -272,7 +272,7 @@ nvim --headless "+checkhealth" "+qa"
 vim -Nu "$HOME/.vimrc" -es "+qa"
 ```
 
-GUI環境ではNeovimを開き、クリップボード、Telescope、Neo-tree、LSPも
+GUI環境ではNeovimを開き、クリップボード、Telescope、nvpm-tree、LSPも
 確認してください。
 
 ```vim

@@ -19,13 +19,13 @@
       "commit": "8a758731d39ab147fcc0ed8453b293f154f3150d"
     },
     "gruvbox": {
-      "commit": "5d15b2765f59754d7ac263c88a0f6e3e58124951"
+      "commit": "ef8864bb42bf244f0295d1c5a403b27e3d139695"
     },
     "history-tree.vim": {
       "commit": "dac75c4f97429083dd2f757a49ea519dc33de2cb"
     },
     "vim-airline": {
-      "commit": "192c2c7e8e58fcc771b1959e633b963984319a7c"
+      "commit": "ae24f4aca06731d5d7224df1fc5415975331b214"
     },
     "vim-airline-themes": {
       "commit": "77aab8c6cf7179ddb8a05741da7e358a86b2c3ab"
@@ -55,7 +55,7 @@
       "commit": "3d188ed2113431cf8dac77be61b842acb64433d9"
     },
     "vpm-tree.vim": {
-      "commit": "2e95d52e0f051c860bccb0c7a0540778145360bb"
+      "commit": "588b5c3eaf1b7a32baee42d71aeedf7ec490f1ea"
     }
   }
 }
