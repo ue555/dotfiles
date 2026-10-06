@@ -21,6 +21,10 @@
     "prabirshrestha/asyncomplete-lsp.vim",
     "sheerun/vim-polyglot",
     "editorconfig/editorconfig-vim",
-    "morhetz/gruvbox"
+    "morhetz/gruvbox",
+    {
+      "url": "ue555/eiwa.vim",
+      "build": "case \"$(uname -s)\" in MINGW*|MSYS*|CYGWIN*) powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1 ;; *) sh scripts/install-agent.sh ;; esac"
+    }
   ]
 }

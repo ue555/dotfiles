@@ -15,6 +15,9 @@
     "editorconfig-vim": {
       "commit": "c0227885a06b155d5aa5465e08b9800e8c939f70"
     },
+    "eiwa.vim": {
+      "commit": "ad0bb6003b0e553801f2da8e483e1daf5b4d5f8e"
+    },
     "git.vim": {
       "commit": "8a758731d39ab147fcc0ed8453b293f154f3150d"
     },

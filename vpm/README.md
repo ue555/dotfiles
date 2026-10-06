@@ -66,7 +66,12 @@ vpm/
 ├── vim/
 │   ├── options.vim
 │   ├── keymaps.vim
-│   └── plugins.vim
+│   ├── plugins.vim
+│   ├── eiwa.vim
+│   └── eiwa/
+│       ├── windows.vim
+│       ├── mac.vim
+│       └── linux.vim
 ├── vimrc
 ├── vpm-lock.json
 └── setup.sh
@@ -74,6 +79,38 @@ vpm/
 
 プラグインを追加・削除するときは `config/vpm/plugins.json` と、必要に応じて
 `vim/plugins.vim` を編集してください。
+
+## eiwa.vim（英日翻訳）
+
+[ue555/eiwa.vim](https://github.com/ue555/eiwa.vim) は `:Eiwa` で英文を
+日本語に翻訳する対話 UI です。Go 製エージェントのビルドは `plugins.json` の
+`build` が `uname -s` で分岐し、Windows（Git Bash）では `scripts/build.ps1`、
+Linux と macOS では `scripts/install-agent.sh` を実行します。
+
+接続先などの設定は OS ごとに `vim/eiwa/` 以下へ分けています。
+`vim/eiwa.vim` が `has('win32')` と `has('mac')` で振り分けます。
+
+| OS | ファイル | 既定の接続先 |
+|---|---|---|
+| Windows | `vim/eiwa/windows.vim` | この PC の翻訳 API（`http://127.0.0.1:8000/translate`） |
+| macOS | `vim/eiwa/mac.vim` | `EIWA_API_URL`、未設定なら `127.0.0.1:8000` |
+| Linux | `vim/eiwa/linux.vim` | `EIWA_API_URL`、未設定なら `127.0.0.1:8000` |
+
+翻訳 API（`ue555-Organization/eiwa`）は NVIDIA GPU と Windows が必要なため、
+macOS と Linux では Windows PC の API を利用します。環境変数で接続先を
+指定するか、SSH でポートを転送してください。
+
+```sh
+export EIWA_API_URL="http://<windows-host>:8000/translate"
+# または
+ssh -L 8000:127.0.0.1:8000 <windows-host>
+```
+
+手元の checkout で開発する場合は、`vimrc` を読む前に runtimepath へ追加します。
+
+```vim
+set runtimepath^=~/dev/eiwa.vim
+```
 
 `history-tree.nvim` は Neovim 専用のため、Vim 環境では同作者の
 `history-tree.vim` を使用しています。主なキーマップは次のとおりです。

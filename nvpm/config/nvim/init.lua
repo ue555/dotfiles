@@ -20,3 +20,5 @@ require("plugins.completion")
 require("plugins.formatting")
 require("plugins.linting")
 require("plugins.lsp")
+
+require("plugins.eiwa")

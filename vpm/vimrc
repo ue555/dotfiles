@@ -5,6 +5,7 @@ let g:vpm_dotfiles_root = fnamemodify(resolve(expand('<sfile>:p')), ':h')
 execute 'source ' . fnameescape(g:vpm_dotfiles_root . '/vim/options.vim')
 execute 'source ' . fnameescape(g:vpm_dotfiles_root . '/vim/keymaps.vim')
 execute 'source ' . fnameescape(g:vpm_dotfiles_root . '/vim/plugin_options.vim')
+execute 'source ' . fnameescape(g:vpm_dotfiles_root . '/vim/eiwa.vim')
 
 packloadall
 

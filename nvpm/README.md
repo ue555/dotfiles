@@ -234,6 +234,11 @@ nvpm/
 │       └── lua/
 │           ├── config/
 │           └── plugins/
+│               ├── eiwa.lua
+│               └── eiwa/
+│                   ├── windows.lua
+│                   ├── mac.lua
+│                   └── linux.lua
 ├── nvpm-lock.json
 └── setup.sh
 ```
@@ -242,3 +247,29 @@ nvpm/
 `config/nvim/lua/plugins/*.lua` を編集します。現行 nvpm の遅延ロード指定と
 `config` 文字列は Neovim 内では実行されないため、プラグイン設定は Lua 側で
 明示的に読み込んでいます。
+
+## eiwa.nvim（英日翻訳）
+
+[ue555/eiwa.nvim](https://github.com/ue555/eiwa.nvim) は `:Eiwa` で英文を
+日本語に翻訳する対話 UI です。Go 製エージェントのビルドは `plugins.json` の
+`build` が `uname -s` で分岐し、Windows（Git Bash）では `scripts/build.ps1`、
+Linux と macOS では `scripts/install-agent.sh` を実行します。
+
+接続先などの設定は OS ごとに `lua/plugins/eiwa/` 以下へ分けています。
+`lua/plugins/eiwa.lua` が `has("win32")` と `has("mac")` で振り分けます。
+
+| OS | ファイル | 既定の接続先 |
+|---|---|---|
+| Windows | `lua/plugins/eiwa/windows.lua` | この PC の翻訳 API（`http://127.0.0.1:8000/translate`） |
+| macOS | `lua/plugins/eiwa/mac.lua` | `EIWA_API_URL`、未設定なら `127.0.0.1:8000` |
+| Linux | `lua/plugins/eiwa/linux.lua` | `EIWA_API_URL`、未設定なら `127.0.0.1:8000` |
+
+翻訳 API（`ue555-Organization/eiwa`）は NVIDIA GPU と Windows が必要なため、
+macOS と Linux では Windows PC の API を利用します。環境変数で接続先を
+指定するか、SSH でポートを転送してください。
+
+```sh
+export EIWA_API_URL="http://<windows-host>:8000/translate"
+# または
+ssh -L 8000:127.0.0.1:8000 <windows-host>
+```
