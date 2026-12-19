@@ -28,7 +28,7 @@ set undofile
 set noswapfile
 set updatetime=250
 set timeoutlen=400
-set completeopt=menu,menuone,noselect
+set completeopt=menu,menuone,noselect,popup
 
 if has('termguicolors')
   set termguicolors

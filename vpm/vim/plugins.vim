@@ -55,59 +55,49 @@ nnoremap <silent> <leader>an :ALENextWrap<CR>
 nnoremap <silent> <leader>ap :ALEPreviousWrap<CR>
 nnoremap <silent> <leader>af :ALEFix<CR>
 
-if executable('vim-language-server')
-  call lsp#register_server({
-        \ 'name': 'vim-language-server',
-        \ 'cmd': {server_info -> ['vim-language-server', '--stdio']},
-        \ 'root_uri': {server_info -> lsp#utils#get_default_root_uri()},
-        \ 'allowlist': ['vim'],
-        \ 'initialization_options': {
-        \   'isNeovim': v:false,
-        \   'vimruntime': $VIMRUNTIME,
-        \   'runtimepath': &runtimepath,
-        \   'iskeyword': &iskeyword . ',:',
-        \   'diagnostic': { 'enable': v:true },
-        \   'indexes': { 'runtimepath': v:true },
-        \   'suggest': {
-        \     'fromVimruntime': v:true,
-        \     'fromRuntimepath': v:true,
-        \   },
-        \ },
-        \ })
-endif
-
 function! s:format_vim_script() abort
   let l:view = winsaveview()
   silent keepjumps normal! gg=G
   call winrestview(l:view)
 endfunction
 
-function! s:configure_vim_lsp() abort
-  if &filetype !=# 'vim'
+function! s:configure_lsp_buffer() abort
+  if index(['vim', 'go', 'rust'], &filetype) < 0
     return
   endif
 
-  setlocal omnifunc=lsp#complete
+  setlocal complete^=o
+  if exists('+autocomplete')
+    setlocal autocomplete
+  endif
+  setlocal completeopt+=popup
   if exists('+tagfunc')
-    setlocal tagfunc=lsp#tagfunc
+    setlocal tagfunc=lsp#TagFunc
   endif
 
-  nmap <buffer> <silent> gd <Plug>(lsp-definition)
-  nmap <buffer> <silent> gr <Plug>(lsp-references)
-  nmap <buffer> <silent> K <Plug>(lsp-hover)
-  nmap <buffer> <silent> [d <Plug>(lsp-previous-diagnostic)
-  nmap <buffer> <silent> ]d <Plug>(lsp-next-diagnostic)
-  nmap <buffer> <silent> <leader>lr <Plug>(lsp-rename)
-  nnoremap <buffer> <silent> <leader>lf :call <SID>format_vim_script()<CR>
+  nnoremap <buffer> <silent> gd :LspDefinition<CR>
+  nnoremap <buffer> <silent> gr :LspReferences<CR>
+  if &filetype !=# 'vim'
+    nnoremap <buffer> <silent> K :LspHover<CR>
+  endif
+  nmap <buffer> <silent> [d <Plug>(lsp-diag-prev)
+  nmap <buffer> <silent> ]d <Plug>(lsp-diag-next)
+  nnoremap <buffer> <silent> <leader>lr :LspRename<CR>
+  if &filetype ==# 'vim'
+    nnoremap <buffer> <silent> <leader>lf :call <SID>format_vim_script()<CR>
+  elseif &filetype ==# 'go'
+    nnoremap <buffer> <silent> <leader>lf :ALEFix<CR>
+  else
+    nnoremap <buffer> <silent> <leader>lf :LspFormat<CR>
+  endif
 
   inoremap <buffer> <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
   inoremap <buffer> <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
-  inoremap <buffer> <expr> <CR> pumvisible()
-        \ ? asyncomplete#close_popup() : "\<CR>"
-  imap <buffer> <C-@> <Plug>(asyncomplete_force_refresh)
+  inoremap <buffer> <expr> <CR> pumvisible() ? "\<C-e>" : "\<CR>"
+  inoremap <buffer> <C-@> <C-x><C-o>
 endfunction
 
 augroup dotfiles_vim_lsp
   autocmd!
-  autocmd User lsp_buffer_enabled call <SID>configure_vim_lsp()
+  autocmd User LspAttached call <SID>configure_lsp_buffer()
 augroup END

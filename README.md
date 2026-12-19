@@ -6,7 +6,7 @@ Vim と Neovim の設定を複数のOSで共有するためのリポジトリで
 
 - `nvpm/`: Neovim 0.11以上と
   [`ue555/nvpm`](https://github.com/ue555/nvpm) の設定
-- `vpm/`: Vim 8.0以上と
+- `vpm/`: Vim 9.2.1160以上と
   [`ue555/vpm`](https://github.com/ue555/vpm) の設定
 
 ## Claude / CopilotなどのAIエージェントへ
@@ -38,7 +38,7 @@ git clone https://github.com/ue555/dotfiles.git "$HOME/dotfiles"
 | ソフトウェア | 条件・用途 |
 |---|---|
 | Neovim | 0.11以上 |
-| Vim | 8.0以上 |
+| Vim | 9.2.1160以上。`lsp.vim` と `vim9ls` に使用 |
 | Git | 2.19以上 |
 | Go | 1.27以上。`nvpm`、`vpm`、Vimプラグインのビルドに使用 |
 | Node.js / npm | Masonの一部LSP、linter、formatterとTree-sitter CLIに使用 |
@@ -181,7 +181,8 @@ uname -m
 ```
 
 Rocky Linux 8/9のEPEL版Neovimは0.11未満の場合があるため、インストール前に
-候補バージョンを確認します。
+候補バージョンを確認します。Vim も 9.2.1160 未満の場合があるため、
+`vim --version` で確認し、足りなければソースからビルドしてください。
 
 ```sh
 sudo dnf install -y epel-release

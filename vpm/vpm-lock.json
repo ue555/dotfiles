@@ -3,12 +3,6 @@
     "ale": {
       "commit": "e1789bc54483d76ac9ddb40b633d1645c8281914"
     },
-    "asyncomplete-lsp.vim": {
-      "commit": "7cf65e7661a6047f02bd1848ad30581d040896e5"
-    },
-    "asyncomplete.vim": {
-      "commit": "17b654a87a834d4e835fb7467e562b4421ad9310"
-    },
     "ctrlp.vim": {
       "commit": "0065942ef13ce28293e2b26cb622d035da050b44"
     },
@@ -23,6 +17,9 @@
     },
     "history-tree.vim": {
       "commit": "dac75c4f97429083dd2f757a49ea519dc33de2cb"
+    },
+    "lsp.vim": {
+      "commit": "12ba3c28ca97f9e8a3e9ee9cee059727d7788e45"
     },
     "vim-airline": {
       "commit": "ae24f4aca06731d5d7224df1fc5415975331b214"
@@ -39,9 +36,6 @@
     "vim-gitgutter": {
       "commit": "90b75207bd9b55d8ac4af15f72b4e935462014d0"
     },
-    "vim-lsp": {
-      "commit": "bbffa60cb08a6a2d67e2086a89699ab00a084fe9"
-    },
     "vim-polyglot": {
       "commit": "f061eddb7cdcc614c8406847b2bfb53099832a4e"
     },
@@ -53,6 +47,9 @@
     },
     "vim-surround": {
       "commit": "3d188ed2113431cf8dac77be61b842acb64433d9"
+    },
+    "vim9ls": {
+      "commit": "1737e79ba29d4122aa74d8159b91f573232b6216"
     },
     "vpm-tree.vim": {
       "commit": "588b5c3eaf1b7a32baee42d71aeedf7ec490f1ea"

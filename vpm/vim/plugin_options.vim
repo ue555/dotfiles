@@ -8,7 +8,31 @@ let g:vpm_tree_auto_close = 0
 let g:vpm_tree_ignore_patterns = ['.git', 'node_modules', 'dist', 'target']
 let g:vpm_tree_bin = expand('~/.local/bin/vpm-tree')
 
-let g:ale_linters = { 'vim': [] }
-let g:lsp_diagnostics_enabled = 1
-let g:asyncomplete_auto_popup = 1
-let g:asyncomplete_auto_completeopt = 0
+let g:ale_linters = {
+      \ 'vim': [],
+      \ 'go': ['golangci-lint'],
+      \ 'rust': ['cargo'],
+      \ }
+let g:ale_fixers = { 'go': ['goimports', 'gofumpt'] }
+let g:ale_rust_cargo_use_clippy = 1
+
+let g:lsp_server_list = [
+      \ #{filetypes: ['vim'], name: 'vim9ls', cmd: function('vim9ls#Command')},
+      \ ]
+if executable('gopls')
+  call add(g:lsp_server_list, #{
+        \ filetypes: ['go'],
+        \ name: 'gopls',
+        \ cmd: ['gopls'],
+        \ rootPatterns: ['go.work', 'go.mod', '.git'],
+        \ })
+endif
+if executable('rust-analyzer')
+  call add(g:lsp_server_list, #{
+        \ filetypes: ['rust'],
+        \ name: 'rust-analyzer',
+        \ cmd: ['rust-analyzer'],
+        \ rootPatterns: ['Cargo.toml', '.git'],
+        \ initializationOptions: { 'checkOnSave': v:false },
+        \ })
+endif

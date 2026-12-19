@@ -16,9 +16,8 @@
     "vim-airline/vim-airline-themes",
     "airblade/vim-gitgutter",
     "dense-analysis/ale",
-    "prabirshrestha/asyncomplete.vim",
-    "prabirshrestha/vim-lsp",
-    "prabirshrestha/asyncomplete-lsp.vim",
+    "h-east/lsp.vim",
+    "h-east/vim9ls",
     "sheerun/vim-polyglot",
     "editorconfig/editorconfig-vim",
     "morhetz/gruvbox"
