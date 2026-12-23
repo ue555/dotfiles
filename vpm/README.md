@@ -68,7 +68,8 @@ vpm/
 │   ├── options.vim
 │   ├── keymaps.vim
 │   ├── plugin_options.vim
-│   └── plugins.vim
+│   ├── plugins.vim
+│   └── lean.vim
 ├── vimrc
 ├── vpm-lock.json
 └── setup.sh
@@ -139,6 +140,31 @@ Go は `go.work`（なければ `go.mod`）、Rust は `Cargo.toml` を開いた
 
 `<Leader>` は Space です。ALE の診断は Space → `an` / `ap` で移動できます。
 保存時の自動整形は行いません。
+
+## Lean 開発
+
+[lean.vim](https://github.com/SamuelSchlesinger/lean.vim) が Lean 4 専用の言語サーバー接続を担当します。
+`lsp.vim` には Lean を登録していません。
+[elan](https://github.com/leanprover/elan) で Lean 4 を入れ、`lean` と `lake` を使える状態にしてください。
+`~/.elan/bin` がある場合、Vim の起動時に `PATH` へ追加します。
+
+`.lean` ファイルを開くと、補完、定義・参照への移動、ホバー、Infoview が使えます。
+入力中の補完も有効です。`K` は Lean のホバーを表示します。
+
+```text
+gd          定義へ移動
+gD          宣言へ移動
+gr          参照箇所を表示
+K           Lean のホバー
+<Leader>lr  シンボル名を変更
+<Leader>la  コードアクション
+<Leader>lf  バッファを整形
+Ctrl-Space  補完候補を表示
+\i          Infoview の表示切替
+```
+
+`<Leader>lf` は言語サーバーの整形要求を使います。この機能は Lean 4.38 以降で利用できます。
+保存時の自動整形は行いません。状態は `:LeanHealth` と `:LeanStatus` で確認できます。
 
 > [!NOTE]
 > 現行 vpm はロックファイルを記録しますが、ロックファイルから復元する

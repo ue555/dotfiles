@@ -41,6 +41,10 @@ if has('win32') && !has('gui_running') && exists('+restorescreen')
   set norestorescreen
 endif
 
+if isdirectory(expand('~/.elan/bin')) && stridx($PATH, expand('~/.elan/bin')) < 0
+  let $PATH = expand('~/.elan/bin') . ':' . $PATH
+endif
+
 if has('clipboard')
   " unnamedplus is only for X11/Wayland; on Windows/Mac it makes yank and
   " paste use different registers, so fall back to unnamed there.

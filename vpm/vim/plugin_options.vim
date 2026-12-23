@@ -12,6 +12,13 @@ let g:ale_linters = {
       \ 'vim': [],
       \ 'go': ['golangci-lint'],
       \ 'rust': ['cargo'],
+      \ 'lean': [],
+      \ }
+
+" lean.vim reads g:lean_config when the plugin loads, before packloadall finishes.
+let g:lean_config = {
+      \ 'mappings': v:true,
+      \ 'completion': { 'autotrigger': v:true },
       \ }
 let g:ale_fixers = { 'go': ['goimports', 'gofumpt'] }
 let g:ale_rust_cargo_use_clippy = 1

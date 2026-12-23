@@ -45,6 +45,7 @@ git clone https://github.com/ue555/dotfiles.git "$HOME/dotfiles"
 | `make`、Cコンパイラ | Tree-sitter parserのビルドに使用 |
 | `tree-sitter` CLI | Tree-sitter parserのビルドに使用 |
 | ripgrep、fd | Telescopeによる検索に使用 |
+| elan / Lean 4 | Lean の補完、定義移動、Infoview に使用。整形は Lean 4.38 以降 |
 
 `~/.local/bin` をシェルの `PATH` に追加します。zshなら `~/.zshrc`、
 bashなら `~/.bashrc` など、現在使用しているシェルの設定へ追加してください。

@@ -18,6 +18,9 @@
     "history-tree.vim": {
       "commit": "dac75c4f97429083dd2f757a49ea519dc33de2cb"
     },
+    "lean.vim": {
+      "commit": "89622cd6dbcea37d5027681b97545c1bf197e309"
+    },
     "lsp.vim": {
       "commit": "12ba3c28ca97f9e8a3e9ee9cee059727d7788e45"
     },

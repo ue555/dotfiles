@@ -97,6 +97,37 @@ Ctrl-Space  補完候補を表示
 `eslint.config.js`などの設定と必要なESLintプラグインを用意してください。
 導入状況はNeovim内の`:Mason`、`:LspInfo`、`:ConformInfo`で確認できます。
 
+## Lean開発
+
+[lean.nvim](https://github.com/Julian/lean.nvim) が Lean 4 の言語サーバーを起動し、
+補完、定義・参照への移動、診断、Infoview を提供します。Mason には Lean を登録していません。
+[elan](https://github.com/leanprover/elan) で Lean 4 を入れ、`lean` と `lake` を使える状態にしてください。
+`~/.elan/bin` がある場合、Neovim の起動時に `PATH` へ追加します。
+
+```sh
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
+```
+
+`.lean` ファイルを開くと、Lake プロジェクトでは `lake serve`、単体ファイルでは
+`lean --server` が起動します。補完は nvim-cmp の LSP ソースを使います。
+定義ジャンプ、参照、リネーム、コードアクション、整形のキーは他言語と同じです。
+`K` は Lean の対話的ホバーを表示します。Infoview の操作は LocalLeader（`\`）から行います。
+
+```text
+gd          定義へ移動
+gr          参照箇所を表示
+K           Lean のホバー
+<Leader>lf  バッファを整形
+<Leader>la  コードアクション
+\i          Infoview の表示切替
+\g          現在のゴール
+Ctrl-Space  補完候補を表示
+```
+
+`<Leader>lf` による整形は、言語サーバーが `textDocument/formatting` に対応した
+Lean 4.38 以降で利用できます。保存時の自動整形は Lean では行いません。
+整形規則はまだ安定途中のため、プロジェクト全体の一括整形は避けてください。
+
 ### TypeScriptのバージョン差（3系〜6系）
 
 各ツールはプロジェクトの`node_modules`を優先するため、リポジトリごとに

@@ -97,7 +97,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("gD", vim.lsp.buf.declaration, "Go to declaration")
     map("gr", vim.lsp.buf.references, "Find references")
     map("gi", vim.lsp.buf.implementation, "Go to implementation")
-    map("K", vim.lsp.buf.hover, "Hover documentation")
+    if vim.bo[args.buf].filetype == "lean" then
+      map("K", "<Cmd>LeanHover<CR>", "Lean hover")
+    else
+      map("K", vim.lsp.buf.hover, "Hover documentation")
+    end
     map("[d", function()
       vim.diagnostic.jump({ count = -1, float = true })
     end, "Previous diagnostic")

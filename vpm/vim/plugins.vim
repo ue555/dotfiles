@@ -101,3 +101,7 @@ augroup dotfiles_vim_lsp
   autocmd!
   autocmd User LspAttached call <SID>configure_lsp_buffer()
 augroup END
+
+if isdirectory(expand('~/.vim/pack/vpm/start/lean.vim'))
+  execute 'source ' . fnameescape(g:vpm_dotfiles_root . '/vim/lean.vim')
+endif

@@ -20,6 +20,7 @@
     "h-east/vim9ls",
     "sheerun/vim-polyglot",
     "editorconfig/editorconfig-vim",
-    "morhetz/gruvbox"
+    "morhetz/gruvbox",
+    "SamuelSchlesinger/lean.vim"
   ]
 }

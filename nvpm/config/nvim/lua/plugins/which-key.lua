@@ -21,4 +21,5 @@ which_key.add({
   { "<leader>f", group = "Find" },
   { "<leader>g", group = "Git" },
   { "<leader>l", group = "LSP" },
+  { "<localleader>", group = "Lean" },
 })

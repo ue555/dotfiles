@@ -44,6 +44,10 @@
       "commit": "1da4de2885fc84c60c45dbd0a20a70d7d46040c9",
       "branch": "nvpm-locked"
     },
+    "lean.nvim": {
+      "commit": "22a6cf97b18b10c04cff1d1f48c777c12f26cd98",
+      "branch": "main"
+    },
     "lualine.nvim": {
       "commit": "221ce6b2d999187044529f49da6554a92f740a96",
       "branch": "nvpm-locked"
